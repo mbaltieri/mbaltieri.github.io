@@ -19,6 +19,13 @@
 #   link       the page of the event (for a podcast, its page)
 
 # Invited talks
+- title: "Proving AI safety - Mathematical foundations of AI safety"
+  event: "EU-Japan AI Bridge 2026: Connecting International Researchers with Japan's AI Ecosystem, Europa House"
+  place: "Tokyo, Japan"
+  date: "2026-11"
+  kind: invited
+  link: "https://luma.com/zgovkebv"
+  slides: "/assets/pdf/presentations/EuropaHouse2026.pdf"
 - title: "From Life to Artificial Agents: How Do We “Mathematise” Agency?"
   event: "Università IULM"
   place: "Milan, Italy"
