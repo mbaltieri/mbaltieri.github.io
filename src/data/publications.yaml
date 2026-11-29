@@ -35,6 +35,14 @@
 #   preprint               the preprint, wherever it is kept (arXiv, OSF, a PDF, ...)
 
 # 2026
+- title: "Prior preferences in active inference agents: soft, hard, and goal shaping"
+  authors: "Torresan, F., Kanai, R. & Baltieri, M."
+  venue: "Neural Computation"
+  published: "2026-11-05"
+  released: "2025-12-02"
+  kind: journal
+  publisher: "https://doi.org/10.1162/NECO.a.1605"
+  preprint: "https://arxiv.org/abs/2512.03293"
 - title: "Beliefs in feedback: Factored representations of interacting agents in transformers"
   authors: "Ehrlich, D. A., Baltieri, M., Rosas, F. E., & Boyd, A. B."
   venue: "arXiv:2611.02047"
@@ -89,13 +97,6 @@
   preprint: "https://arxiv.org/abs/2607.00034"
 
 # 2025
-- title: "Prior preferences in active inference agents: soft, hard, and goal shaping"
-  authors: "Torresan, F., Kanai, R. & Baltieri, M."
-  venue: "Neural Computation"
-  released: "2025-12-02"
-  kind: journal
-  note: "accepted"
-  preprint: "https://arxiv.org/abs/2512.03293"
 - title: "AI in a vat: Fundamental limits of efficient world modelling for agent sandboxing and interpretability"
   authors: "Rosas, F., Boyd, A. & Baltieri, M."
   venue: "Reinforcement Learning Conference (RLC)"
