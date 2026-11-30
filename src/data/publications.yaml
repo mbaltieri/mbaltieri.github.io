@@ -132,9 +132,10 @@
   preprint: "https://arxiv.org/abs/2508.06326"
 - title: "A coalgebraic perspective on predictive processing"
   authors: "Baltieri, M., Torresan, F., & Nakai, T."
-  venue: "arXiv:2508.16877"
+  venue: "PLOS Computational Biology"
   released: "2025-08-23"
-  kind: preprint
+  kind: journal
+  note: "accepted"
   preprint: "https://arxiv.org/abs/2508.16877"
 - title: "A Bayesian Interpretation of the Internal Model Principle"
   authors: "Baltieri, M., Biehl, M., Capucci, M., & Virgo, N."
