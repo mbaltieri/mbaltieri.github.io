@@ -39,7 +39,7 @@ const lines = [
   link('Publications', url('/research/publications/'), 'all his papers, newest first, with their links'),
   link('Talks', url('/research/talks/'), 'invited and contributed talks, lectures and podcasts, newest first'),
   link('Resume', url('/resume/'), 'positions, education and selected publications'),
-  link('Full CV', url('/assets/Academic_CV.pdf'), 'his complete academic CV, as a PDF'),
+  link('Full CV', url('/assets/BaltieriManuelFullCV.pdf'), 'his complete academic CV, as a PDF'),
   '',
   '## Research areas',
   '',

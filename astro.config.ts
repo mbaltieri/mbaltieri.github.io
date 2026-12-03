@@ -30,6 +30,8 @@ export default defineConfig({
   // positions are on the Resume page.
   redirects: {
     '/about': '/resume/',
+    // The full CV had this name from 2022 until December 2026.
+    '/assets/Academic_CV.pdf': '/assets/BaltieriManuelFullCV.pdf',
     // Vision and the projects were folded into the questions of the Research programme page.
     '/vision': '/research/',
     '/projects': '/research/',
