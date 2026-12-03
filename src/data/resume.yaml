@@ -120,8 +120,7 @@ work:
     # summary: >
     #   Teaching courses in Neural Networks and Fundamentals of Machine Learning.
   - company: "Center for Human Nature, Artificial Intelligence, and Neuroscience (CHAIN), Hokkaido University"
-    position:
-      Lecturer in Agent Foundations (Fixed term)
+    position: "Lecturer in Mathematical Foundations of Agency"
     website: "https://www.chain.hokudai.ac.jp/"
     startDate: "2022-12-01"
     endDate: "2023-02-28"
