@@ -42,6 +42,7 @@
   released: "2025-12-02"
   kind: journal
   publisher: "https://doi.org/10.1162/NECO.a.1605"
+  pdf: "/assets/pdf/PriorPreferences.pdf"
   preprint: "https://arxiv.org/abs/2512.03293"
 - title: "Beliefs in feedback: Factored representations of interacting agents in transformers"
   authors: "Ehrlich, D. A., Baltieri, M., Rosas, F. E., & Boyd, A. B."
