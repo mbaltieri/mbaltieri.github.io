@@ -39,7 +39,7 @@
   date: "2025-11"
   kind: invited
   slides: "/assets/pdf/presentations/AISafety2025.pdf"
-- title: "“What is it like to be a Braitenberg vehicle?”?"
+- title: "What is it like to be a Braitenberg vehicle?"
   note: "selected as a Showcase Talk"
   event: "Models of Consciousness, Hokkaido University"
   place: "Sapporo, Japan"
@@ -173,7 +173,7 @@
   kind: contributed
   slides: "/assets/pdf/presentations/ILIAD2026.pdf"
 - title: "A structural view of predictive coding"
-  event: "Development and validation of a unified theory of prediction and action, Institute of Science"
+  event: "Development and validation of a unified theory of prediction and action, Institute of Science Tokyo"
   place: "Tokyo, Japan"
   date: "2025-05"
   kind: contributed
