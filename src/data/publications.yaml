@@ -49,7 +49,6 @@
   venue: "International Conference on Learning Representations (ICLR)"
   released: "2026-11-01"
   kind: conference
-  note: "accepted"
   preprint: "https://arxiv.org/abs/2611.02047"
 - title: "Compositional Behavioral Semantics for State Abstraction in Reinforcement Learning"
   authors: "Zhang, Y., Luo, Z., & Baltieri, M."
