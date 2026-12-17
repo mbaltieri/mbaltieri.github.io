@@ -73,6 +73,8 @@ const persistKey = `header-${Array.from(
     {...id ? { id } : {}}
   >
     <div class="absolute inset-0"></div>
+    <!-- The open menu's background: it covers the page, which stays in place underneath, so that it can fade. -->
+    <div class="fixed inset-0 bg-page hidden" data-menu-backdrop aria-hidden="true"></div>
     <div
       class:list={[
         'relative text-default py-3 px-3 lg:px-6 mx-auto w-full',
@@ -202,6 +204,13 @@ const persistKey = `header-${Array.from(
       this.updateActiveLinks();
       this.closeOpenDropdown();
     };
+    // The menu's handlers are bound once per element: Astro moves the persisted header on every
+    // navigation, which runs connectedCallback again.
+    private menuReady = false;
+    private closeMenu?: (animate?: boolean) => void;
+    // A page chosen in the open menu: close it while the new page is swapped in, so that the page
+    // transition fades from the menu straight to the new page.
+    private onAfterSwap = () => this.closeMenu?.(false);
 
     connectedCallback() {
       const header = this.querySelector<HTMLElement>('#header');
@@ -215,29 +224,11 @@ const persistKey = `header-${Array.from(
       this.updateActiveLinks();
       document.addEventListener('astro:page-load', this.onPageLoad);
 
-      const closeMenu = () => {
-        toggle?.classList.remove('expanded');
-        toggle?.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('overflow-hidden');
-        header?.classList.remove('h-screen', 'expanded', 'bg-page');
-        nav?.classList.add('hidden');
-        lastChild?.classList.add('hidden');
-      };
-
-      // Mobile menu toggle.
-      toggle?.addEventListener('click', () => {
-        const expanded = toggle.classList.toggle('expanded');
-        toggle.setAttribute('aria-expanded', String(expanded));
-        document.body.classList.toggle('overflow-hidden');
-        header?.classList.toggle('h-screen');
-        header?.classList.toggle('expanded');
-        header?.classList.toggle('bg-page');
-        nav?.classList.toggle('hidden');
-        lastChild?.classList.toggle('hidden');
-      });
-
-      // Close the mobile menu when a nav link is clicked.
-      nav?.addEventListener('click', closeMenu);
+      document.addEventListener('astro:after-swap', this.onAfterSwap);
+      if (!this.menuReady) {
+        this.menuReady = true;
+        this.bindMenu(header, toggle, nav, lastChild);
+      }
 
       // Desktop dropdowns open on hover/`:focus-within`. When a dropdown link is
       // clicked it keeps focus, and because the header uses `transition:persist`
@@ -251,7 +242,7 @@ const persistKey = `header-${Array.from(
 
       // Close it when leaving the mobile/tablet breakpoint (desktop nav starts at `lg`).
       this.mql = window.matchMedia('(max-width: 1023px)');
-      this.onMqlChange = () => closeMenu();
+      this.onMqlChange = () => this.closeMenu?.(false);
       this.mql.addEventListener('change', this.onMqlChange);
 
       // Sticky header: toggle the `scroll` class past a small threshold.
@@ -279,6 +270,95 @@ const persistKey = `header-${Array.from(
       if (this.onScroll) document.removeEventListener('scroll', this.onScroll);
       if (this.mql && this.onMqlChange) this.mql.removeEventListener('change', this.onMqlChange);
       document.removeEventListener('astro:page-load', this.onPageLoad);
+      document.removeEventListener('astro:after-swap', this.onAfterSwap);
+    }
+
+    // The mobile and tablet menu. It fades: on opening, its backdrop fades in over the page, which
+    // stays in place underneath, and its links rise in with the site's fade, and on closing both fade
+    // out before the menu is hidden. A fade under way is cut short by the next toggle. Visitors who
+    // ask for less motion get the menu at once.
+    private bindMenu(
+      header: HTMLElement | null,
+      toggle: HTMLElement | null,
+      nav: HTMLElement | null,
+      lastChild: HTMLElement | null
+    ) {
+      if (!header || !toggle) return;
+      const backdrop = header.querySelector<HTMLElement>('[data-menu-backdrop]');
+      const parts = [nav, lastChild].filter((el): el is HTMLElement => el !== null);
+      const layers = [backdrop, ...parts].filter((el): el is HTMLElement => el !== null);
+      const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let fades: Array<Animation> = [];
+      const stopFades = () => {
+        fades.forEach((fade) => fade.cancel());
+        fades = [];
+      };
+      // The menu counts as open from the click that opens it to the click that closes it.
+      const isOpen = () => toggle.classList.contains('expanded');
+      const show = (open: boolean) => {
+        toggle.classList.toggle('expanded', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('overflow-hidden', open);
+        header.classList.toggle('expanded', open);
+        layers.forEach((el) => el.classList.toggle('hidden', !open));
+      };
+
+      const openMenu = () => {
+        stopFades();
+        show(true);
+        if (still()) return;
+        fades = [
+          ...(backdrop
+            ? [backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })]
+            : []),
+          ...parts.map((el) =>
+            el.animate(
+              [
+                { opacity: 0, transform: 'translateY(0.75rem)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              { duration: 350, easing: 'ease-out' }
+            )
+          ),
+        ];
+      };
+
+      const closeMenu = (animate = true) => {
+        if (!isOpen() && !fades.length) return;
+        stopFades();
+        if (!animate || still()) {
+          show(false);
+          return;
+        }
+        // The bars of the button turn back at once, as they turned on opening.
+        toggle.classList.remove('expanded');
+        toggle.setAttribute('aria-expanded', 'false');
+        const options: KeyframeAnimationOptions = { duration: 200, easing: 'ease-in', fill: 'forwards' };
+        fades = layers.map((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], options));
+        const [fadeOut] = fades;
+        if (!fadeOut) {
+          show(false);
+          return;
+        }
+        fadeOut.onfinish = () => {
+          show(false);
+          stopFades();
+        };
+      };
+      this.closeMenu = closeMenu;
+
+      toggle.addEventListener('click', () => (isOpen() ? closeMenu() : openMenu()));
+
+      // A link in the open menu to another page leaves the menu up until that page is swapped in
+      // (onAfterSwap closes it), so the page transition fades from the menu to the new page. A link
+      // to this very page, or to another site, closes it with its fade.
+      nav?.addEventListener('click', (event) => {
+        const link = (event.target as HTMLElement)?.closest<HTMLAnchorElement>('a[href]');
+        if (!link || !isOpen()) return;
+        const url = new URL(link.href, window.location.href);
+        const samePage = url.pathname === window.location.pathname && url.search === window.location.search;
+        if (url.origin !== window.location.origin || samePage) closeMenu();
+      });
     }
 
     // With `transition:persist` the header (and its focus) survives client-side
