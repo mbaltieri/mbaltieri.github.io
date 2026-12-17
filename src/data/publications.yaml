@@ -13,7 +13,8 @@
 #   title, authors         as they should be printed
 #   venue                  optional, printed in italics
 #   published              the date it was published (in the journal, the proceedings or the
-#                          book), as "2026-07-07", "2026-07" or "2026"
+#                          book), as "2026-07-07", "2026-07" or "2026", or for a paper accepted
+#                          at a coming conference, the year of that conference
 #   released               the date its preprint first came out, as "2025-08-16"
 #                          (an entry needs at least one of the two, and its year is the year of
 #                          the date it is listed by)
@@ -34,6 +35,15 @@
 #   pdf                    a PDF of the published paper
 #   preprint               the preprint, wherever it is kept (arXiv, OSF, a PDF, ...)
 
+# 2027
+- title: "Beliefs in feedback: Factored representations of interacting agents in transformers"
+  authors: "Ehrlich, D. A., Baltieri, M., Rosas, F. E., & Boyd, A. B."
+  venue: "International Conference on Learning Representations (ICLR)"
+  published: "2027"
+  released: "2026-11-01"
+  kind: conference
+  preprint: "https://arxiv.org/abs/2611.02047"
+
 # 2026
 - title: "Prior preferences in active inference agents: soft, hard, and goal shaping"
   authors: "Torresan, F., Kanai, R. & Baltieri, M."
@@ -44,12 +54,6 @@
   publisher: "https://doi.org/10.1162/NECO.a.1605"
   pdf: "/assets/pdf/PriorPreferences.pdf"
   preprint: "https://arxiv.org/abs/2512.03293"
-- title: "Beliefs in feedback: Factored representations of interacting agents in transformers"
-  authors: "Ehrlich, D. A., Baltieri, M., Rosas, F. E., & Boyd, A. B."
-  venue: "International Conference on Learning Representations (ICLR)"
-  released: "2026-11-01"
-  kind: conference
-  preprint: "https://arxiv.org/abs/2611.02047"
 - title: "Compositional Behavioral Semantics for State Abstraction in Reinforcement Learning"
   authors: "Zhang, Y., Luo, Z., & Baltieri, M."
   venue: "International Conference on Machine Learning (ICML)"
